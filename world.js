@@ -40,7 +40,7 @@ var b=document.createElement('div');b.id='bubble';b.hidden=true;b.setAttribute('
 document.body.append(p,b);
 var t,audio;
 function say(id){b.textContent=LINES[id];b.hidden=false;p.classList.add('talk');if(audio)audio.pause();audio=new Audio('voice/'+id+'.mp3');audio.play().catch(function(){});clearTimeout(t);t=setTimeout(function(){b.hidden=true;p.classList.remove('talk')},6000)}
-p.onclick=function(){say('poke')};
+var pokes=0,cool;p.onclick=function(){if(document.body.classList.contains('stare'))return;clearTimeout(cool);cool=setTimeout(function(){pokes=0},2500);if(++pokes<3){say('poke');return}pokes=0;b.hidden=true;if(audio)audio.pause();document.body.classList.add('stare');setTimeout(function(){document.body.classList.remove('stare');say('stared')},4500)};
 var world=$('wingWorld'),map=document.createElement('div'),note=document.createElement('p'),last;note.className='note';note.setAttribute('aria-live','polite');
 world.append(map,note);
 function draw(){
