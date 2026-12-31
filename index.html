@@ -248,6 +248,14 @@ canvas#fov{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-ev
 .archive-footer{border-top:1px solid rgba(165,150,210,.13);border-bottom:0;color:#625d70;font-size:8px;letter-spacing:1.5px}.archive-footer b{color:#a88bdb}.paranom-presence{position:fixed;z-index:4;right:clamp(-95px,-4vw,-25px);bottom:35px;width:clamp(120px,15vw,205px);opacity:.15;pointer-events:none;filter:grayscale(.7) sepia(.1) hue-rotate(215deg);transition:opacity .5s}.paranom-presence img{width:100%;height:230px;object-fit:contain;object-position:bottom;mask-image:linear-gradient(to bottom,black 65%,transparent)}.presence-label{position:absolute;top:-18px;left:-40px;white-space:nowrap;font-size:7px;letter-spacing:2px;color:#ad94ce}.presence-signal{position:absolute;top:5%;left:30%;width:5px;height:5px;border-radius:50%;background:#c7a9ed;box-shadow:0 0 18px 5px #b38be966;animation:signal 4s ease-in-out infinite}.paranom-presence:hover{opacity:.24}.archive-world:has(.archive-entry:not([hidden])) .paranom-presence{opacity:.24}
 .archive-world[hidden],.archive-explore[hidden],.archive-entry[hidden]{display:none!important}.archive-world.dossier-open{display:none}.page.dossier-visible{display:flex;z-index:30;background:rgba(5,5,9,.96);min-height:100vh}.page.dossier-visible .card{max-width:900px}.page.dossier-visible .card-header{background:#0d0c16}.page.dossier-visible::before{content:'← RETURN TO THE INFINITE ARCHIVE';position:relative;display:block;color:#aa92d4;font:10px 'Courier Prime';letter-spacing:2px;margin-bottom:15px;cursor:pointer}.page.dossier-visible::before{pointer-events:auto}
 @keyframes archiveRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes signal{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.5)}}
+
+/* Independent wing worlds: each category becomes its own navigable environment. */
+.wing-world{position:relative;min-height:calc(100vh - 120px);padding:clamp(30px,6vw,82px) clamp(18px,5vw,64px);overflow:hidden;isolation:isolate;animation:worldArrive .8s cubic-bezier(.2,.75,.2,1) both}
+.wing-world[hidden]{display:none!important}.wing-world::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 72% 28%,var(--world-glow),transparent 42%),linear-gradient(135deg,#090910,#11101b 60%,#07070c)}
+.wing-world::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background:linear-gradient(90deg,transparent 49.9%,var(--world-line) 50%,transparent 50.1%),linear-gradient(transparent 49.9%,var(--world-line) 50%,transparent 50.1%);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wing-world.lab{--world-glow:#5e4a9b88;--world-line:#8e7acb}.wing-world.play{--world-glow:#315b8c88;--world-line:#6b9bd0}.wing-world.art{--world-glow:#9b4f8d77;--world-line:#bd80b5}.wing-world.records{--world-glow:#87704477;--world-line:#c1a66d}.wing-world.unknown{--world-glow:#573a7777;--world-line:#a47bc8}
+.world-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2}.world-back{border:1px solid #655578;background:#0b0a12bb;color:#e4d9f3;padding:12px 16px;font:9px 'Courier Prime';letter-spacing:1.5px;cursor:pointer}.world-index{font:9px 'Courier Prime';letter-spacing:2px;color:#9e91b3}.world-hero{min-height:52vh;display:flex;flex-direction:column;justify-content:center;max-width:900px;position:relative}.world-kicker{font:9px 'Courier Prime';letter-spacing:3px;color:#b7a1d5}.world-title{font:clamp(48px,9vw,112px)/.98 'Libre Baskerville',serif;letter-spacing:-5px;margin:20px 0;text-shadow:0 15px 60px #000}.world-lead{max-width:640px;font:italic clamp(15px,2vw,21px)/1.8 'Libre Baskerville';color:#c9c1d5}.world-content{max-width:760px;padding:28px 0;border-top:1px solid #ffffff22;color:#c7c0d1;font:13px/2 'Libre Baskerville'}.world-content h4{font:19px 'Libre Baskerville';color:#eee;margin:20px 0 8px}.world-content .entry-chip{background:#090910aa}.world-mark{position:absolute;right:5vw;top:24%;font:clamp(100px,22vw,280px)/1 'Libre Baskerville';color:#ffffff0b;text-shadow:0 0 80px var(--world-glow);pointer-events:none;animation:markDrift 9s ease-in-out infinite}.world-reader{max-width:680px;margin:30px 0 0 auto;padding:16px 20px;border-left:2px solid #b69be8;background:linear-gradient(90deg,#8060a522,transparent);color:#d9cbe9;font:italic 13px/1.8 'Libre Baskerville'}
+@keyframes worldArrive{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes markDrift{0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}50%{transform:translate3d(0,-22px,0) rotate(4deg)}}
 @media(max-width:760px){.archive-top{padding:17px 18px}.archive-topline{font-size:10px}.archive-main{padding:0 18px}.intro-title-wrap h1{letter-spacing:-3px}.intro-sidecode{font-size:7px}.intro-overline{font-size:7px;letter-spacing:1px}.explore-heading{align-items:start;gap:15px;flex-direction:column}.explore-heading>p{text-align:left}.archive-layout{grid-template-columns:1fr}.wing-detail{min-height:390px}.wing{min-height:130px;padding:13px}.wing strong{font-size:12px}.wing small{font-size:8px}.archive-lower{align-items:flex-start;gap:15px;flex-direction:column}.archive-footer{padding:18px;gap:10px;flex-wrap:wrap;font-size:7px}.paranom-presence{opacity:.1;right:-65px;width:140px}.entry-list{grid-template-columns:1fr}.archive-entry{padding-top:38px}}
 @media(max-width:420px){.intro-title-wrap{gap:8px}.intro-sidecode{display:none}.intro-title-wrap h1{font-size:54px}.wing-map{gap:7px}.wing{min-height:135px}.sound-toggle{font-size:7px;padding:7px}}
 @media(prefers-reduced-motion:reduce){.archive-world *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -342,6 +350,12 @@ canvas#fov{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-ev
       <div class="entry-header"><div class="archive-kicker" id="entryKicker">ARCHIVE ENTRY / 01</div><h2 id="entryTitle">The Laboratory</h2><p id="entryLead"></p></div>
       <div class="entry-content" id="entryContent"></div>
       <aside class="margin-note"><div class="note-label"><span>✦</span> MARGIN NOTE // PARANOMLY</div><p id="paranomComment">“A promising collection of unfinished experiments. How very on-brand.”</p><div class="note-byline">— THE READER, NOT THE ARCHIVE</div><button id="paranomVoice" type="button" hidden>▶ HEAR THE READER</button></aside>
+    </section>
+    <section class="wing-world" id="wingWorld" hidden aria-live="polite">
+      <div class="world-nav"><button class="world-back" id="worldBack" type="button">← RETURN TO THE ARCHIVE</button><span class="world-index" id="worldIndex">WORLD // 01</span></div>
+      <div class="world-mark" id="worldMark" aria-hidden="true">⌘</div>
+      <div class="world-hero"><div class="world-kicker" id="worldKicker">A SEPARATE REALM</div><h2 class="world-title" id="worldTitle">The Laboratory</h2><p class="world-lead" id="worldLead"></p></div>
+      <div class="world-content" id="worldContent"></div><aside class="world-reader" id="worldReader"></aside>
     </section>
   </main>
   <footer class="archive-footer"><span>ANGRYBEAN / SOBAN LONE</span><span>THE INFINITE ARCHIVE <b>·</b> A LIVING INDEX</span><span id="archiveClock">LOCAL TIME // --:--:--</span></footer>
@@ -1107,7 +1121,7 @@ function handleSend(){
 // Infinite Archive navigation
 (function(){
  const $=id=>document.getElementById(id);
- const intro=$('archiveIntro'), explore=$('archiveExplore'), entry=$('archiveEntry');
+ const intro=$('archiveIntro'), explore=$('archiveExplore'), entry=$('archiveEntry'), world=$('wingWorld');
  const data={
  laboratory:{code:'ARCHIVE NODE / 01',type:'TECHNICAL DIVISION',title:'The Laboratory',text:'A workshop for systems, software, and questions that turn into projects. The place where experiments become tools.',tags:['PROGRAMMING','AI','LONTREC','SYSTEMS'],symbol:'⌘',lead:'A record of building things that think, respond, and do more than sit still.',comment:'“An ambitious little workshop. The machine is being taught to improve itself. I shall reserve judgement. For now.”',content:`<p>The Laboratory documents Soban’s technical work: programming, artificial intelligence, experiments, and software projects. It is a place for prototypes, problem-solving, and ideas that are still taking shape.</p><h4>Featured work</h4><div class="entry-list"><div class="entry-chip">LONTREC / LOCAL AI ASSISTANT</div><div class="entry-chip">AI SYSTEMS & EXPERIMENTS</div><div class="entry-chip">PYTHON · JAVASCRIPT · C++</div><div class="entry-chip">INTERFACE & TOOL DESIGN</div></div><p>Lontrec is an ongoing project focused on a capable local assistant, a mission-control interface, and proactive proposals for new capabilities. This wing will grow as the work develops.</p>`},
  playground:{code:'ARCHIVE NODE / 02',type:'RECREATION DIVISION',title:'The Playground',text:'A less serious wing. Games, Roblox, digital worlds, and the occasional questionable idea.',tags:['GAMING','ROBLOX','GAME DESIGN','HUMOUR'],symbol:'✧',lead:'Not every experiment needs to be productive. Some just need to be fun.',comment:'“A fascinating use of time. Entire afternoons disappear in here. I have questions, but apparently this is recreation.”',content:`<p>The Playground collects gaming interests, Roblox experiences, game-development ideas, and the humour that tends to appear between projects.</p><h4>What lives here</h4><div class="entry-list"><div class="entry-chip">ROBLOX & GAME WORLDS</div><div class="entry-chip">GAME DEVELOPMENT IDEAS</div><div class="entry-chip">GAMING COMMENTARY</div><div class="entry-chip">CHAOTIC SIDE QUESTS</div></div><p>Some ideas become projects. Others remain ideas. The archive makes no judgement about either.</p>`},
@@ -1117,12 +1131,14 @@ function handleSend(){
  };
  let current='laboratory';
  function showWing(key){current=key;const d=data[key];document.querySelectorAll('.wing').forEach(b=>b.classList.toggle('selected',b.dataset.wing===key));$('detailCode').textContent=d.code;$('detailType').textContent=d.type;$('detailTitle').textContent=d.title;$('detailText').textContent=d.text;$('detailTags').innerHTML=d.tags.map(t=>'<span>'+t+'</span>').join('');$('detailArt').querySelector('.detail-symbol').textContent=d.symbol;}
- function enter(){intro.hidden=true;explore.hidden=false;entry.hidden=true;window.scrollTo({top:0,behavior:'smooth'});}
- function openEntry(){const d=data[current];explore.hidden=true;entry.hidden=false;$('entryKicker').textContent=d.code;$('entryTitle').textContent=d.title;$('entryLead').textContent=d.lead;$('entryContent').innerHTML=d.content;$('paranomComment').textContent=d.comment;$('paranomVoice').hidden=true;window.scrollTo({top:0,behavior:'smooth'});const old=$('entryDossier');if(old)old.addEventListener('click',showDossier);}
- function showDossier(){entry.hidden=true;explore.hidden=true;document.querySelector('.page').classList.add('dossier-visible');window.scrollTo({top:0,behavior:'smooth'});}
- $('enterArchive').addEventListener('click',enter);document.querySelectorAll('.wing').forEach(b=>b.addEventListener('click',()=>showWing(b.dataset.wing)));$('readEntry').addEventListener('click',openEntry);$('backWings').addEventListener('click',()=>{entry.hidden=true;explore.hidden=false;window.scrollTo({top:0,behavior:'smooth'});});$('showDossier').addEventListener('click',showDossier);showWing('laboratory');
+ function enter(){intro.hidden=true;explore.hidden=false;entry.hidden=true;world.hidden=true;window.scrollTo({top:0,behavior:'smooth'});}
+ function openWorld(key){current=key;const d=data[key];const classes={laboratory:'lab',playground:'play',atelier:'art',records:'records',unknown:'unknown'};$('archiveExplore').hidden=true;entry.hidden=true;world.hidden=false;world.className='wing-world '+classes[key];$('worldIndex').textContent=d.code+' // INDEPENDENT WORLD';$('worldKicker').textContent=d.type+' / WORLD INITIALISED';$('worldTitle').textContent=d.title;$('worldLead').textContent=d.lead;$('worldContent').innerHTML=d.content;$('worldReader').textContent=d.comment;$('worldMark').textContent=d.symbol;window.scrollTo({top:0,behavior:'smooth'});}
+ function openEntry(){openWorld(current);}
+ window.openArchiveWorld=openWorld;
+ function showDossier(){world.hidden=true;entry.hidden=true;explore.hidden=true;document.querySelector('.page').classList.add('dossier-visible');window.scrollTo({top:0,behavior:'smooth'});}
+ $('enterArchive').addEventListener('click',enter);document.querySelectorAll('.wing').forEach(b=>b.addEventListener('click',()=>openWorld(b.dataset.wing)));$('readEntry').addEventListener('click',openEntry);$('backWings').addEventListener('click',()=>{entry.hidden=true;explore.hidden=false;world.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});$('worldBack').addEventListener('click',()=>{world.hidden=true;explore.hidden=false;window.scrollTo({top:0,behavior:'smooth'});});$('showDossier').addEventListener('click',showDossier);showWing('laboratory');
  // Return from original dossier to the Archive.
- const page=document.querySelector('.page');page.addEventListener('click',e=>{if(e.target===page){page.classList.remove('dossier-visible');explore.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}});
+ const page=document.querySelector('.page');page.addEventListener('click',e=>{if(e.target===page){page.classList.remove('dossier-visible');world.hidden=true;explore.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}});
  const clock=()=>{const d=new Date();$('archiveClock').textContent='LOCAL TIME // '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});};clock();setInterval(clock,1000);
  // Sound is opt-in; existing track is not autoplayed.
  $('archiveSound').addEventListener('click',()=>{const a=$('bgAudio');if(a.paused){a.volume=.22;a.play().then(()=>{$('archiveSound').textContent='SOUND: ON';}).catch(()=>{$('archiveSound').textContent='SOUND: UNAVAILABLE';});}else{a.pause();$('archiveSound').textContent='SOUND: OFF';}});
@@ -1174,12 +1190,12 @@ html,body{margin:0!important;background:#030308!important;overflow:hidden!import
   <div class="cinema-flash" id="cinemaFlash"></div>
 </div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE=null;try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(importError){console.warn('Three.js unavailable; using the cinematic fallback.',importError)}
 const canvas=document.getElementById('archive3d');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer,scene,camera,clock,particles,paranomSprite,webgl=true;
-let paranomly=null, grinGroup=null, eyeSockets=[];
 try{
+ if(!THREE)throw new Error('Three.js module could not be loaded');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030308,1);
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
@@ -1224,54 +1240,6 @@ try{
  const pos=new Float32Array(1500*3);for(let i=0;i<1500;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*13;pos[i*3+2]=Math.random()*-120+8;}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
  particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbda4e7,size:.045,transparent:true,opacity:.62,depthWrite:false}));scene.add(particles);
-
- // PARANOMLY — procedural 3D manifestation: hat, porcelain mask, eyes and alternate grin.
- paranomly = new THREE.Group();
- paranomly.position.set(0,2.9,-34);
- paranomly.scale.setScalar(.001);
- scene.add(paranomly);
- const hatMat = new THREE.MeshStandardMaterial({color:0x050408,roughness:.42,metalness:.22});
- const hatEdge = new THREE.MeshStandardMaterial({color:0x17101f,roughness:.3,metalness:.35});
- const porcelain = new THREE.MeshStandardMaterial({color:0xe8dce9,roughness:.32,metalness:.04,emissive:0x24152b,emissiveIntensity:.18});
- const socketMat = new THREE.MeshStandardMaterial({color:0x08050c,roughness:.25});
- const redGlow = new THREE.MeshStandardMaterial({color:0xe32652,emissive:0xc90035,emissiveIntensity:2.5,roughness:.25});
- const eyeGlow = new THREE.MeshStandardMaterial({color:0xffd8e8,emissive:0xeaa0c0,emissiveIntensity:1.8});
- // Long, pointed porcelain mask.
- const maskShape = new THREE.Shape();
- maskShape.moveTo(-.62,.62); maskShape.quadraticCurveTo(-.52,.9,0,.91);
- maskShape.quadraticCurveTo(.52,.9,.62,.62); maskShape.lineTo(.48,-.25);
- maskShape.quadraticCurveTo(.34,-.82,0,-1.12);
- maskShape.quadraticCurveTo(-.34,-.82,-.48,-.25); maskShape.closePath();
- const maskGeo = new THREE.ExtrudeGeometry(maskShape,{depth:.16,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.07,bevelThickness:.06});
- const mask = new THREE.Mesh(maskGeo,porcelain); mask.position.set(0,.05,.05); paranomly.add(mask);
- // Hat brim and tall, slightly angular crown.
- const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.95,2.12,.13,64),hatMat);
- brim.scale.z=.62; brim.position.y=1.18; paranomly.add(brim);
- const crownGeo = new THREE.CylinderGeometry(.78,.9,.92,4,1);
- const crown = new THREE.Mesh(crownGeo,hatMat); crown.scale.set(1.1,1,.78); crown.rotation.y=Math.PI/4;crown.position.set(0,1.68,-.02);paranomly.add(crown);
- const crownBand = new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,1.05),hatEdge);crownBand.position.set(0,1.42,.02);paranomly.add(crownBand);
- // Narrow eye sockets and small luminous eyes.
- eyeSockets=[];
- for(const x of [-.29,.29]){
-  const socket=new THREE.Mesh(new THREE.SphereGeometry(.19,20,12),socketMat);
-  socket.scale.set(1.25,.48,.35);socket.position.set(x,.39,.28);paranomly.add(socket);eyeSockets.push(socket);
-  const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),eyeGlow);
-  eye.scale.set(1.3,.65,.5);eye.position.set(x,.4,.4);paranomly.add(eye);
- }
- // Spiral emblem on the crown, built as a 3D tube curve.
- const spiralPts=[];for(let i=0;i<=100;i++){const a=i/100*Math.PI*4.8,r=.025+i/100*.19;spiralPts.push(new THREE.Vector3(Math.cos(a)*r,1.7+Math.sin(a)*r,.48))}
- const spiralCurve=new THREE.CatmullRomCurve3(spiralPts);
- const spiral=new THREE.Mesh(new THREE.TubeGeometry(spiralCurve,100,.018,6,false),redGlow);paranomly.add(spiral);
- const emblemRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,6,48),redGlow);emblemRing.position.set(0,1.7,.47);paranomly.add(emblemRing);
- // Alternate courteous grin: hidden until the narration calls for it.
- grinGroup=new THREE.Group();grinGroup.position.set(0,-.27,.3);paranomly.add(grinGroup);
- const mouth=new THREE.Mesh(new THREE.SphereGeometry(.42,28,18),socketMat);mouth.scale.set(1,.58,.22);grinGroup.add(mouth);
- for(let row=0;row<2;row++)for(let i=0;i<7;i++){
-  const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.12,.035),new THREE.MeshStandardMaterial({color:0xf2d9d8,roughness:.28}));
-  tooth.position.set(-.25+i*.083,row===0?.02:-.09,.36);grinGroup.add(tooth);
- }
- grinGroup.visible=false;
- const shoulderGlow=new THREE.PointLight(0x8b4cbd,4,9);shoulderGlow.position.set(0,.3,-.8);paranomly.add(shoulderGlow);
  const back=new THREE.PointLight(0x76529f,42,30);back.position.set(0,5,-103);scene.add(back);
 }catch(e){webgl=false;console.warn('3D renderer unavailable; cinematic overlays remain active.',e);canvas.style.background='radial-gradient(ellipse at 50% 45%,#211631,#05040a 70%)';}
 function resize(){if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}}addEventListener('resize',resize);
@@ -1296,24 +1264,13 @@ let playing=false,startAt=0,elapsed=0,lastScene=-1,raf=0,chapterMode=false,voice
 function narrate(text,isParanom=false){if(!voiceOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=isParanom?.91:.96;u.pitch=isParanom?.78:.94;u.volume=.88;speechSynthesis.speak(u)}
 function flash(){const f=document.getElementById('cinemaFlash');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}
 function showScene(i){if(i===lastScene)return;lastScene=i;const s=scenes[i];caption.classList.remove('show');setTimeout(()=>{kick.textContent=s.k;title.innerHTML=s.h;copy.textContent=s.c;caption.classList.add('show')},reduced?0:300);status.textContent=s.status;paranom.classList.toggle('visible',!!s.paranom);tag.classList.toggle('visible',!!s.paranom);narrate((s.paranom?'Paranomly. ':'')+s.c,!!s.paranom);if(i===1||i===3||i===4)flash()}
-function vec(a){return new THREE.Vector3(...a)}
+function vec(a){return THREE?new THREE.Vector3(...a):{lerp(){return this}}}
 function cameraAt(t){if(!camera)return;let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;const a=scenes[idx],b=scenes[Math.min(idx+1,scenes.length-1)];const local=Math.max(0,Math.min(1,(t-a.t)/Math.max(1,a.d)));const ease=local*local*(3-2*local);const p=vec(a.p).lerp(vec(b.p),ease),look=vec(a.look).lerp(vec(b.look),ease);camera.position.copy(p);camera.lookAt(look);camera.rotation.z=Math.sin(t*.12)*.006;}
-function frame(){if(!playing)return;elapsed=(performance.now()-startAt)/1000;const t=Math.min(total,elapsed);let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;showScene(idx);cameraAt(t);progress.style.width=(t/total*100)+'%';time.textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:${total}`;if(renderer&&scene){const tm=clock.getElapsedTime();scene.children.forEach(o=>{if(o.isGroup&&o.userData.index!==undefined){o.rotation.z=tm*.14*(o.userData.index%2?1:-1);o.position.y=2.8+Math.sin(tm*.7+o.userData.index)*.22}});if(particles){particles.rotation.y=tm*.008}
- if(paranomly){
-  const reveal=Math.max(0,Math.min(1,(t-23.5)/2.8));const smooth=reveal*reveal*(3-2*reveal);
-  paranomly.scale.setScalar(.001+smooth*.92);
-  paranomly.position.y=2.9+Math.sin(tm*.8)*.055;
-  paranomly.rotation.y=Math.sin(tm*.42)*.12;
-  paranomly.rotation.x=Math.sin(tm*.31)*.025;
-  const grinOn=(t>29&&t<33)||(t>48&&t<57);
-  grinGroup.visible=grinOn;
-  eyeSockets.forEach((e,i)=>{e.scale.y=.48+Math.sin(tm*1.1+i)*.035});
- }
- renderer.render(scene,camera)}if(t>=total){finish();return}raf=requestAnimationFrame(frame)}
+function frame(){if(!playing)return;elapsed=(performance.now()-startAt)/1000;const t=Math.min(total,elapsed);let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;showScene(idx);cameraAt(t);progress.style.width=(t/total*100)+'%';time.textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:${total}`;if(renderer&&scene){const tm=clock.getElapsedTime();scene.children.forEach(o=>{if(o.isGroup&&o.userData.index!==undefined){o.rotation.z=tm*.14*(o.userData.index%2?1:-1);o.position.y=2.8+Math.sin(tm*.7+o.userData.index)*.22}});if(particles){particles.rotation.y=tm*.008}renderer.render(scene,camera)}if(t>=total){finish();return}raf=requestAnimationFrame(frame)}
 function begin(){document.getElementById('cinemaStart').classList.add('gone');playing=true;startAt=performance.now();elapsed=0;lastScene=-1;frame()}
-function finish(){playing=false;cancelAnimationFrame(raf);if(paranomly)paranomly.scale.setScalar(.92);document.getElementById('skipFilm').textContent='OPEN INDEX ↗';document.getElementById('cinemaChapters').classList.add('open');status.textContent='INDEX AVAILABLE // SELECT A WING'}
+function finish(){playing=false;cancelAnimationFrame(raf);document.getElementById('skipFilm').textContent='OPEN INDEX ↗';document.getElementById('cinemaChapters').classList.add('open');status.textContent='INDEX AVAILABLE // SELECT A WING'}
 function skip(){if(!playing&&elapsed>=total){document.getElementById('cinemaChapters').classList.toggle('open');return}if(!playing){document.getElementById('cinemaStart').classList.add('gone')}playing=false;cancelAnimationFrame(raf);elapsed=total;showScene(5);cameraAt(total);progress.style.width='100%';finish()}
-function playChapter(i){chapterMode=true;document.getElementById('cinemaChapters').classList.remove('open');const w=wings[i];kick.textContent=w[0];title.textContent=w[1];copy.textContent=w[2]+' '+w[3];caption.classList.add('show');narrate(w[2]+' '+w[3],i===2||i===4);status.textContent='NOW VIEWING // '+w[1].toUpperCase();paranom.classList.toggle('visible',i===2||i===4);tag.classList.toggle('visible',i===2||i===4);if(camera){const z=-17-i*17;const target=vec([i%2?4:-4,3,z]);camera.position.set(target.x+2,target.y+1,target.z+10);camera.lookAt(target)}if(renderer&&scene)renderer.render(scene,camera);}
+function playChapter(i){chapterMode=true;document.getElementById('cinemaChapters').classList.remove('open');const w=wings[i];kick.textContent=w[0];title.textContent=w[1];copy.textContent=w[2]+' '+w[3];caption.classList.add('show');narrate(w[2]+' '+w[3],i===2||i===4);status.textContent='NOW VIEWING // '+w[1].toUpperCase();paranom.classList.toggle('visible',i===2||i===4);tag.classList.toggle('visible',i===2||i===4);if(camera){const z=-17-i*17;const target=vec([i%2?4:-4,3,z]);camera.position.set(target.x+2,target.y+1,target.z+10);camera.lookAt(target)}if(renderer&&scene)renderer.render(scene,camera);const keys=['laboratory','playground','atelier','records','unknown'];if(window.openArchiveWorld)window.openArchiveWorld(keys[i]);}
 document.getElementById('startFilm').addEventListener('click',begin);document.getElementById('skipFilm').addEventListener('click',skip);document.getElementById('voiceToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent='VOICE: '+(voiceOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else if(voiceOn&&lastScene>=0)narrate(scenes[lastScene].c,!!scenes[lastScene].paranom)});document.getElementById('closeChapters').addEventListener('click',()=>{document.getElementById('cinemaChapters').classList.remove('open');if(chapterMode){caption.classList.remove('show');setTimeout(()=>{kick.textContent='THE INFINITE ARCHIVE';title.textContent='The story continues.';copy.textContent='Choose another wing whenever you are ready.';caption.classList.add('show')},250)}});
 if(renderer){function idle(){if(!playing){const t=performance.now()*.0001;camera.position.x=Math.sin(t)*.45;camera.position.y=3+Math.sin(t*.7)*.15;camera.position.z=18;camera.lookAt(0,3,-30);renderer.render(scene,camera)}requestAnimationFrame(idle)}idle()}
 </script>
