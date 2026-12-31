@@ -1178,6 +1178,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const canvas=document.getElementById('archive3d');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer,scene,camera,clock,particles,paranomSprite,webgl=true;
+let paranomly=null, grinGroup=null, eyeSockets=[];
 try{
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030308,1);
@@ -1225,7 +1226,7 @@ try{
  particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbda4e7,size:.045,transparent:true,opacity:.62,depthWrite:false}));scene.add(particles);
 
  // PARANOMLY — procedural 3D manifestation: hat, porcelain mask, eyes and alternate grin.
- const paranomly = new THREE.Group();
+ paranomly = new THREE.Group();
  paranomly.position.set(0,2.9,-34);
  paranomly.scale.setScalar(.001);
  scene.add(paranomly);
@@ -1250,7 +1251,7 @@ try{
  const crown = new THREE.Mesh(crownGeo,hatMat); crown.scale.set(1.1,1,.78); crown.rotation.y=Math.PI/4;crown.position.set(0,1.68,-.02);paranomly.add(crown);
  const crownBand = new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,1.05),hatEdge);crownBand.position.set(0,1.42,.02);paranomly.add(crownBand);
  // Narrow eye sockets and small luminous eyes.
- const eyeSockets=[];
+ eyeSockets=[];
  for(const x of [-.29,.29]){
   const socket=new THREE.Mesh(new THREE.SphereGeometry(.19,20,12),socketMat);
   socket.scale.set(1.25,.48,.35);socket.position.set(x,.39,.28);paranomly.add(socket);eyeSockets.push(socket);
@@ -1263,7 +1264,7 @@ try{
  const spiral=new THREE.Mesh(new THREE.TubeGeometry(spiralCurve,100,.018,6,false),redGlow);paranomly.add(spiral);
  const emblemRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,6,48),redGlow);emblemRing.position.set(0,1.7,.47);paranomly.add(emblemRing);
  // Alternate courteous grin: hidden until the narration calls for it.
- const grinGroup=new THREE.Group();grinGroup.position.set(0,-.27,.3);paranomly.add(grinGroup);
+ grinGroup=new THREE.Group();grinGroup.position.set(0,-.27,.3);paranomly.add(grinGroup);
  const mouth=new THREE.Mesh(new THREE.SphereGeometry(.42,28,18),socketMat);mouth.scale.set(1,.58,.22);grinGroup.add(mouth);
  for(let row=0;row<2;row++)for(let i=0;i<7;i++){
   const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.12,.035),new THREE.MeshStandardMaterial({color:0xf2d9d8,roughness:.28}));
