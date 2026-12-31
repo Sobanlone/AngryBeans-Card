@@ -261,6 +261,15 @@ canvas#fov{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-ev
 @media(prefers-reduced-motion:reduce){.archive-world *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
+<style>
+#para{background:none;border:0;padding:0;right:auto;left:1vw;bottom:70px;width:clamp(90px,16vw,200px);height:auto;pointer-events:auto;cursor:pointer;mask-image:none;z-index:12}#para svg{width:100%;display:block}
+#para .hat{transition:transform .5s;transform-origin:100px 70px}#para.talk .hat{transform:translateY(-9px) rotate(-8deg)}
+#para .spin{transform-origin:100px 45px;animation:turn 5s linear infinite}@keyframes turn{to{rotate:360deg}}#para .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{96%{transform:scaleY(.1)}}
+#cinema .tag{position:absolute;z-index:11;translate:-50% 0;background:none;border:0;border-bottom:1px solid #b69be8;color:#fff;font:clamp(11px,1.6vw,18px) 'Libre Baskerville',serif;padding:6px 2px;cursor:pointer;text-shadow:0 2px 8px #000}
+#back{position:absolute;z-index:12;top:80px;left:20px}#cinema [hidden]{display:none}
+body.stare #cinema{z-index:99999}body.stare #para{left:calc(50% - min(210px,45vw));width:min(420px,90vw);bottom:4vh;opacity:1;transform:none;filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 60px #000);z-index:40}
+body.stare #cinema::after{content:"";position:absolute;inset:0;background:#000d;z-index:30}body.stare #para .eye{animation:none;transform:scale(1.5,2.6)}
+</style>
 </head>
 <body>
 
@@ -1146,72 +1155,199 @@ function handleSend(){
 
 </script>
 
-<style>.scene,.music-player,.page:not(.dossier-visible){display:none!important}.page.dossier-visible{position:fixed;inset:0;overflow:auto}</style>
-<script src="lines.js"></script>
-<script src="world.js"></script>
-<style>
-body.cine{overflow:hidden}#cine{position:fixed;inset:0;z-index:99999;background:#030308;color:#f2effa;overflow:hidden;font-family:'Courier Prime',monospace}#cine[hidden]{display:none}
-#c3d{position:absolute;inset:0;width:100%;height:100%}
-.bar{position:absolute;left:0;right:0;height:8vh;background:#000;z-index:2}
-#slam{position:absolute;top:17vh;left:4vw;right:4vw;text-align:center;font:700 clamp(34px,8vw,100px)/1 'Libre Baskerville',serif;text-shadow:4px 4px 0 #6d3fb0}
-#slam.go{animation:slam .45s cubic-bezier(.2,1.6,.4,1)}@keyframes slam{from{scale:2.4;opacity:0;rotate:-4deg}}
-#box{position:absolute;left:max(clamp(130px,22vw,270px),10vw);right:4vw;bottom:calc(8vh + 62px);min-height:104px;padding:16px 20px;background:#0d0916ee;border:2px solid #b69be8;font-size:clamp(13px,1.7vw,17px);line-height:1.7}
-#box b{color:#b69be8;display:block}
-#ctl{position:absolute;bottom:8vh;right:4vw;left:4vw;display:flex;gap:8px;justify-content:flex-end;z-index:3}
-#ctl button,#pick button{background:#21172f;color:#fff;border:1px solid #8c70b1;padding:11px 14px;font:12px 'Courier Prime',monospace;cursor:pointer}
-#map{position:absolute;right:3vw;top:30vh;height:36vh;width:2px;background:#ffffff40}
-#map i{position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:#6f5b9e}#map #you{background:#fff;box-shadow:0 0 12px #fff;transition:top .2s}
-#flash{position:absolute;inset:0;background:#e7dcff;opacity:0;pointer-events:none}#flash.go{animation:fl .4s}@keyframes fl{15%{opacity:.6}}
-#pick,#begin{position:absolute;inset:0;z-index:5;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px;padding:8vh 6vw;background:#05040add}#pick[hidden],#begin[hidden]{display:none}
-body.cine #para{width:clamp(110px,19vw,240px);bottom:8vh}body.cine #bubble{display:none}
-body.stare::after{content:"";position:fixed;inset:0;background:#000e;z-index:100000}
-body.stare #para{z-index:100001;width:min(420px,90vw);left:calc(50% - min(210px,45vw));bottom:4vh;animation:none}
-body.stare #para .eye{animation:none;transform:scale(1.5,2.6)}
-@media(prefers-reduced-motion:reduce){#slam,#flash{animation:none!important}}
+<style id="cinematic-archive-styles">
+html,body{margin:0!important;background:#030308!important;overflow:hidden!important}
+.archive-world,.page,.scene,.music-player,.lightbox,.modal-bd{display:none!important}
+#cinema{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#030308;color:#f2effa;font-family:'Courier Prime',monospace;isolation:isolate}
+#archive3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cinema-grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 25%,rgba(1,1,5,.28) 65%,rgba(0,0,0,.92) 120%),linear-gradient(0deg,rgba(0,0,0,.68),transparent 25%,transparent 72%,rgba(0,0,0,.4));z-index:2}
+.cinema-grain{position:absolute;inset:-50%;z-index:3;opacity:.075;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");animation:grainDrift .22s steps(2) infinite}
+@keyframes grainDrift{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.cinema-top{position:absolute;z-index:8;top:0;left:0;right:0;padding:clamp(16px,3vw,34px) clamp(18px,4vw,58px);display:flex;justify-content:space-between;align-items:center;opacity:.75;font-size:9px;letter-spacing:2px;color:#b9b0ca;text-transform:uppercase}
+.cinema-top strong{font:15px 'Libre Baskerville',serif;letter-spacing:3px;color:#eee}
+.cinema-top strong span{color:#b99ae8}
+.cinema-status{display:flex;align-items:center;gap:9px}.cinema-status i{width:5px;height:5px;border-radius:50%;background:#bd9af0;box-shadow:0 0 12px #b18ae9}
+.cinema-caption{position:absolute;z-index:7;left:50%;bottom:clamp(72px,12vh,130px);transform:translateX(-50%);width:min(780px,calc(100% - 42px));text-align:center;pointer-events:none;text-shadow:0 3px 25px #000}
+.caption-kicker{font-size:9px;letter-spacing:4px;color:#b99ae8;text-transform:uppercase;margin-bottom:13px;opacity:0;transform:translateY(9px);transition:opacity .7s,transform .7s}
+.caption-title{font:clamp(28px,5.3vw,64px)/1.08 'Libre Baskerville',serif;letter-spacing:-1.5px;color:#f3f0fa;opacity:0;transform:translateY(16px);transition:opacity .9s .12s,transform .9s .12s}
+.caption-copy{max-width:620px;margin:16px auto 0;font:italic clamp(12px,1.5vw,16px)/1.9 'Libre Baskerville',serif;color:#c5bfd1;opacity:0;transform:translateY(12px);transition:opacity .8s .35s,transform .8s .35s}
+.cinema-caption.show .caption-kicker,.cinema-caption.show .caption-title,.cinema-caption.show .caption-copy{opacity:1;transform:translateY(0)}
+.cinema-caption .caption-title em{font-weight:400;color:#b99ae8}
+.cinema-caption .caption-copy strong{color:#eee;font-style:normal;font-weight:400}
+.cinema-controls{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:18px clamp(18px,4vw,58px) 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+.cinema-btn{border:1px solid rgba(188,160,230,.42);background:rgba(14,10,23,.6);color:#e8e1f2;padding:11px 15px;font:9px 'Courier Prime';letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.25s;backdrop-filter:blur(8px)}
+.cinema-btn:hover{border-color:#c5a5f4;background:rgba(95,67,135,.28);box-shadow:0 0 25px #9a72d633}
+.cinema-progress{height:2px;flex:1;background:#ffffff20;position:relative;overflow:hidden}.cinema-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#73579c,#d4b5ff);box-shadow:0 0 12px #b48be9;transition:width .25s linear}
+.cinema-time{font-size:8px;letter-spacing:1px;color:#81798e;min-width:90px;text-align:right}
+.cinema-start{position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,rgba(22,15,36,.25),rgba(0,0,0,.66) 70%);transition:opacity 1s,visibility 1s}
+.cinema-start.gone{opacity:0;visibility:hidden;pointer-events:none}
+.start-overline{font-size:9px;letter-spacing:5px;color:#a18abf;margin-bottom:24px}.start-title{font:clamp(42px,9vw,104px)/.92 'Libre Baskerville',serif;letter-spacing:-5px;text-shadow:0 0 60px #9c7bc733}.start-title span{display:block;color:#ad91d8;font-style:italic}.start-sub{font:italic 13px 'Libre Baskerville',serif;color:#aaa1b8;margin:20px 0 34px}.start-button{padding:15px 22px;border:1px solid #8c70b1;background:#21172f99;color:#eee;font:10px 'Courier Prime';letter-spacing:3px;cursor:pointer;transition:.3s}.start-button:hover{background:#5b3c7d66;box-shadow:0 0 40px #a27bce44;transform:translateY(-2px)}
+.cinema-chapters{position:absolute;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(3,3,9,.78);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;padding:30px}.cinema-chapters.open{opacity:1;visibility:visible}.chapter-eyebrow{font-size:9px;letter-spacing:4px;color:#a88bce;margin-bottom:14px}.chapter-heading{font:clamp(30px,5vw,54px) 'Libre Baskerville',serif;margin-bottom:10px}.chapter-sub{font:italic 12px 'Libre Baskerville',serif;color:#9992a8;margin-bottom:30px;text-align:center}.chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:9px;width:min(100%,1000px)}.chapter{min-height:145px;padding:16px 13px;text-align:left;background:linear-gradient(145deg,#21182eaa,#090910dd);border:1px solid #3b304d;color:#eee;cursor:pointer;transition:.3s}.chapter:hover{transform:translateY(-6px);border-color:#b08edb;background:#302040cc}.chapter small{display:block;color:#a88bc9;font-size:8px;letter-spacing:2px;margin-bottom:22px}.chapter b{display:block;font:14px 'Libre Baskerville',serif}.chapter span{display:block;color:#8e879a;font-size:8px;line-height:1.7;margin-top:9px}.chapter-close{margin-top:25px}.cinema-paranom{position:absolute;z-index:6;right:7%;bottom:17%;height:min(48vh,430px);width:min(25vw,260px);object-fit:contain;object-position:bottom;opacity:0;filter:drop-shadow(0 0 28px #a47bd755) grayscale(.2);transform:translateX(60px) scale(.94);transition:opacity 1s,transform 1.2s;pointer-events:none;mask-image:linear-gradient(to bottom,black 75%,transparent)}.cinema-paranom.visible{opacity:.72;transform:translateX(0) scale(1)}.paranom-tag{position:absolute;z-index:7;right:clamp(18px,5vw,70px);bottom:calc(17% + min(48vh,430px) + 8px);font-size:8px;letter-spacing:2px;color:#c4a5e9;opacity:0;transition:opacity .8s}.paranom-tag.visible{opacity:.75}
+.cinema-flash{position:absolute;z-index:18;inset:0;background:#e7dcff;opacity:0;pointer-events:none}.cinema-flash.hit{animation:editFlash .55s ease-out}@keyframes editFlash{0%{opacity:.0}12%{opacity:.38}100%{opacity:0}}
+@media(max-width:700px){.chapter-grid{grid-template-columns:repeat(2,minmax(120px,1fr));max-height:55vh;overflow:auto}.chapter:last-child{grid-column:span 2}.cinema-paranom{right:-2%;height:34vh;width:40vw;opacity:.48}.cinema-caption{bottom:110px}.cinema-time{display:none}.cinema-top{font-size:7px}.cinema-top strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cinema-grain{animation:none}.cinema-caption *,.cinema-paranom,.cinema-start,.cinema-chapters{transition:none!important}}
 </style>
-<div id="cine"><canvas id="c3d"></canvas><div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
-<div id="slam"></div><div id="map"><i id="you"></i></div><div id="box" aria-live="polite"><b id="who">PARANOMLY</b><span id="line"></span></div>
-<div id="ctl"><button id="pause">Pause</button><button id="voice">Voice: off</button><button id="next">Next ▸</button><button id="skip">Skip</button></div>
-<div id="flash"></div><div id="pick" hidden></div><div id="begin"><button id="ctlStart" style="font:20px 'Libre Baskerville';padding:18px 28px;background:#4b3a7d;color:#fff;border:0;cursor:pointer">▶ Play the introduction</button></div></div>
+<div id="cinema" aria-label="AngryBean cinematic introduction">
+  <canvas id="archive3d"></canvas><div class="cinema-grade"></div><div class="cinema-grain"></div>
+  <header class="cinema-top"><div><strong>ANGRY<span>BEAN</span></strong><div style="font-size:7px;letter-spacing:2px;margin-top:5px">THE INFINITE ARCHIVE</div></div><div class="cinema-status"><i></i><span id="cinemaStatus">SIGNAL FOUND // WAITING</span></div></header>
+  <button class="cinema-paranom" id="para" aria-label="Paranomly"><svg viewBox="0 0 200 300"><path fill="#050308" stroke="#4d3a70" d="M70 115Q100 100 130 115L165 290L145 265L135 298L118 270L100 300L82 270L65 298L55 265L35 290Z"/><path class="hand" fill="#d9d2ea" d="M48 180l-16 34 9-12-3 26 9-24 3 22 4-28 6-12z"/><path class="hand" fill="#d9d2ea" d="M152 180l16 34-9-12 3 26-9-24-3 22-4-28-6-12z"/><path fill="#e9e5f4" d="M72 74Q100 66 128 74Q130 112 100 138Q70 112 72 74Z"/><g fill="#c4162c"><ellipse class="eye" cx="87" cy="88" rx="9" ry="2.5"/><ellipse class="eye" cx="113" cy="88" rx="9" ry="2.5"/></g><g class="hat"><path fill="#08050c" stroke="#4d3a70" d="M10 74Q55 62 62 62L68 18L82 27Q100 20 118 27L132 18L138 62Q145 62 190 74Q100 90 10 74Z"/><path fill="#2a0610" stroke="#e0203a" d="M76 45Q100 27 124 45Q100 63 76 45Z"/><path class="spin" fill="none" stroke="#ff3048" stroke-width="2" d="M100 45a2 2 0 0 1 4 0a4 4 0 0 1-8 0a6 6 0 0 1 12 0a8 8 0 0 1-16 0a10 10 0 0 1 20 0"/></g></svg></button>
+  <div class="paranom-tag" id="paranomTag">THE READER // PRESENT</div>
+  <section class="cinema-caption" id="cinemaCaption"><div class="caption-kicker" id="captionKicker"></div><h1 class="caption-title" id="captionTitle"></h1><p class="caption-copy" id="captionCopy"></p></section>
+  <div class="cinema-start" id="cinemaStart"><div class="start-overline">A PERSONAL ARCHIVE // INTERACTIVE INTRODUCTION</div><div class="start-title">THE INFINITE<span>ARCHIVE</span></div><p class="start-sub">Somewhere beyond the ordinary index, a record is waiting.</p><button class="start-button" id="startFilm">▶ &nbsp; BEGIN TRANSMISSION</button></div>
+  <div class="cinema-controls"><button class="cinema-btn" id="skipFilm">SKIP INTRO ↗</button><button class="cinema-btn" id="voiceToggle" aria-pressed="false">VOICE: OFF</button><div class="cinema-progress"><i id="cinemaProgress"></i></div><div class="cinema-time" id="cinemaTime">00:00 / 00:58</div></div>
+  <section class="cinema-chapters" id="cinemaChapters"><div class="chapter-eyebrow">THE ARCHIVE HAS FIVE INDEXED WINGS</div><h2 class="chapter-heading">Where shall we begin?</h2><p class="chapter-sub">The reader will show you around. The Archive will keep the record.</p><div class="chapter-grid" id="chapterGrid"></div><button class="cinema-btn chapter-close" id="closeChapters">RETURN TO THE INTRODUCTION</button></section>
+  <div class="cinema-flash" id="cinemaFlash"></div>
+</div>
 <script type="module">
-
-const $=i=>document.getElementById(i),ids=['laboratory','playground','atelier','records','unknown'],names=['Laboratory','Playground','Atelier','Records','Unknown'];
-const at=(i,dx,dz)=>{const x=i%2?4:-4;return [[x*.2+dx,4,-17-i*17+dz],[x*.6,3,-17-i*17+7],[x,2.8,-17-i*17]]};
-// [title, line id, camera from, camera to, look at]
-const S=[
-['ANGRYBEAN','open',[0,9,24],[0,3,12],[0,3,-30]],
-['SOBAN LONE','card',[-7,2,6],[5,4,-2],[0,4,-20]],
-['STUDENT. CODER. DESIGNER.','card2',[6,7,0],[-3,2,-9],[0,3,-30]],
-['HOW THIS WORKS','how',[0,11,6],[0,6,-8],[0,0,-60]],
-...names.map((n,i)=>[n.toUpperCase(),'tour_'+ids[i],...at(i,i%2?-5:5,14)]),
-['YOUR MOVE','pick',[0,8,-70],[0,4,-86],[0,3,-105]]];
-let spk='';
-const play=id=>{if(audio)audio.pause();if(voice){audio=new Audio('voice/'+id+'.mp3');audio.play().catch(()=>{})}};
-let i=0,t=0,last=0,on=false,paused=false,voice=false,audio,shown=-1;
-const calm=reduced,DUR=8;
-function cut(n){i=n;t=0;shown=-1;const s=S[i],slam=$('slam');slam.textContent=s[0];slam.className='';$('flash').className='';void slam.offsetWidth;if(!calm){slam.className='go';$('flash').className='go'}
- spk='';if(audio)audio.pause()}
-function end(){on=false;if(audio)audio.pause();$('pick').hidden=false}
-function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;if($('cine').hidden)return;requestAnimationFrame(step);
- if(on&&!paused&&!document.body.classList.contains('stare')){t+=dt;const id=S[i][1],a=LINES['archive_'+id]||'',p=LINES[id],sw=a?a.length/40+1.5:0,arch=t<sw,txt=arch?a:p,n=Math.min(txt.length,Math.floor((arch?t:t-sw)*40)),who=arch?'archive_'+id:id;
-  if(who!==spk){spk=who;shown=-1;play(who);$('who').textContent=arch?'THE ARCHIVE':'PARANOMLY'}
-  if(n!==shown){shown=n;$('line').textContent=txt.slice(0,n)}
-  if(t>Math.max(DUR,sw+p.length/40+3)){i<S.length-1?cut(i+1):end()}}
- if(!renderer)return;const s=S[i],k=Math.min(1,t/DUR),e=k*k*(3-2*k),p=new THREE.Vector3(...s[2]).lerp(new THREE.Vector3(...s[3]),e);
- if(!calm&&t<.35){p.x+=(Math.random()-.5)*.3;p.y+=(Math.random()-.5)*.3}
- camera.position.copy(p);camera.lookAt(...s[4]);camera.fov=calm?58:58-18*Math.max(0,1-t*2.5);camera.updateProjectionMatrix();
- scene.children.forEach(o=>{if(o.isGroup){o.rotation.z+=dt*.3}});particles.rotation.y+=dt*.01;
- $('you').style.top=Math.max(0,Math.min(100,(12-p.z)/1.1))+'%';renderer.render(scene,camera)}
-for(let w=0;w<5;w++){const d=document.createElement('i');d.style.top=(29+w*17)/1.1+'%';d.title=names[w];$('map').appendChild(d)}
-function leave(key){$('cine').hidden=true;document.body.classList.remove('cine');if(audio)audio.pause();$('archiveIntro').hidden=true;key?window.openArchiveWorld(key):$('archiveExplore').hidden=false}
-names.concat('Full catalogue').forEach((n,w)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>leave(ids[w]);$('pick').appendChild(b)});
-document.body.classList.add('cine');
-$('ctlStart').onclick=()=>{$('begin').hidden=true;on=true;cut(0);const m=$('bgAudio');m.volume=.22;m.play().catch(()=>{})};
-$('next').onclick=()=>{if(on)i<S.length-1?cut(i+1):end()};$('skip').onclick=end;
-$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';if(audio)paused?audio.pause():audio.play().catch(()=>{})};
-$('voice').onclick=e=>{voice=!voice;e.target.textContent='Voice: '+(voice?'on':'off');if(!voice&&audio)audio.pause()};
-addEventListener('resize',()=>{if(renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
-requestAnimationFrame(n=>{last=n;step(n)});
+let THREE=null;try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(importError){console.warn('Three.js unavailable; using the cinematic fallback.',importError)}
+const canvas=document.getElementById('archive3d');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,scene,camera,clock,particles,paranomSprite,webgl=true;
+try{
+ if(!THREE)throw new Error('Three.js module could not be loaded');
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030308,1);
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+ scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x070611,.027);
+ camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,3,18);
+ clock=new THREE.Clock();
+ scene.add(new THREE.HemisphereLight(0x9a8bbd,0x08050f,1.05));
+ const key=new THREE.PointLight(0x9e77d5,32,48);key.position.set(0,8,-8);scene.add(key);
+ const cool=new THREE.PointLight(0x536b9c,20,38);cool.position.set(-12,5,-24);scene.add(cool);
+ const floorMat=new THREE.MeshStandardMaterial({color:0x0d0b16,metalness:.55,roughness:.35});
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(160,180),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.1,-55);scene.add(floor);
+ const grid=new THREE.GridHelper(150,70,0x4b3b68,0x1d1830);grid.position.set(0,.015,-48);grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+ const stone=new THREE.MeshStandardMaterial({color:0x171323,metalness:.28,roughness:.62});
+ const trim=new THREE.MeshStandardMaterial({color:0x55406f,metalness:.72,roughness:.28,emissive:0x1b1028});
+ const bookMats=[0x2a2038,0x1a2333,0x33253d,0x29243a,0x1b2b30].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.7}));
+ // Long, repeating library nave: arches, pillars, shelves and thousands of book-like blocks.
+ for(let z=8;z>-112;z-=10){
+  for(const side of [-1,1]){
+   const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.34,.48,8.8,8),stone);pillar.position.set(side*8.2,4.3,z);scene.add(pillar);
+   const capital=new THREE.Mesh(new THREE.BoxGeometry(1.25,.42,1.25),trim);capital.position.set(side*8.2,8.65,z);scene.add(capital);
+   const shelf=new THREE.Mesh(new THREE.BoxGeometry(4.7,.28,2.3),trim);shelf.position.set(side*5.8,3.2,z-1.8);scene.add(shelf);
+   for(let row=0;row<3;row++)for(let i=0;i<11;i++){
+    const h=.65+Math.random()*1.5,w=.2+Math.random()*.18;
+    const book=new THREE.Mesh(new THREE.BoxGeometry(w,h,.65),bookMats[Math.floor(Math.random()*bookMats.length)]);
+    book.position.set(side*(3.8+i*.39),3.55+row*1.55+h/2,z-1.8);book.rotation.z=(Math.random()-.5)*.035;scene.add(book);
+   }
+   const arch=new THREE.Mesh(new THREE.TorusGeometry(8.2,.18,8,64,Math.PI),trim);arch.position.set(0,8.5,z);arch.rotation.z=Math.PI;scene.add(arch);
+  }
+  const lamp=new THREE.PointLight(0x9a71c8,8,14);lamp.position.set(0,7.3,z-2);scene.add(lamp);
+ }
+ // Floating monoliths and portals mark the five wings.
+ const wingPositions=[-17,-34,-51,-68,-85];
+ const wingColors=[0x9e7bd1,0x6688bc,0xb58cdb,0x8d83b8,0x6f5b9e];
+ wingPositions.forEach((z,i)=>{
+  const g=new THREE.Group();g.position.set(i%2?4:-4,2.8,z);scene.add(g);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.35,.055,10,80),new THREE.MeshStandardMaterial({color:wingColors[i],emissive:wingColors[i],emissiveIntensity:1.7,metalness:.6}));g.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.95,.018,8,80),new THREE.MeshBasicMaterial({color:0xcbb3f4,transparent:true,opacity:.55}));ring2.rotation.z=.7;g.add(ring2);
+  const core=new THREE.Mesh(new THREE.OctahedronGeometry(.62,1),new THREE.MeshStandardMaterial({color:wingColors[i],emissive:wingColors[i],emissiveIntensity:1.2,metalness:.5,roughness:.2}));g.add(core);
+  g.userData.index=i;
+ });
+ // Dust motes drifting through the nave.
+ const pos=new Float32Array(1500*3);for(let i=0;i<1500;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*13;pos[i*3+2]=Math.random()*-120+8;}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbda4e7,size:.045,transparent:true,opacity:.62,depthWrite:false}));scene.add(particles);
+ const back=new THREE.PointLight(0x76529f,42,30);back.position.set(0,5,-103);scene.add(back);
+}catch(e){webgl=false;console.warn('3D renderer unavailable; cinematic overlays remain active.',e);canvas.style.background='radial-gradient(ellipse at 50% 45%,#211631,#05040a 70%)';}
+function resize(){if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}}addEventListener('resize',resize);
+const wings=[
+ ['01 / THE LABORATORY','The Laboratory','Where ideas become systems.','Programming, artificial intelligence, Lontrec, prototypes, and experiments.'],
+ ['02 / THE PLAYGROUND','The Playground','A little less serious. No less interesting.','Gaming, Roblox, game concepts, humour, and digital worlds.'],
+ ['03 / THE ATELIER','The Atelier','Where the unreal gets a name.','Paranomly, original characters, creature design, and visual storytelling.'],
+ ['04 / THE RECORDS','The Records','Progress leaves a trace.','Achievements, milestones, projects, and the story between versions.'],
+ ['?? / THE UNKNOWN','The Unknown','Some things are better discovered.','Hidden details, strange connections, and the unindexed.']
+];
+const chapters=document.getElementById('chapterGrid');wings.forEach((w,i)=>{const b=document.createElement('button');b.className='chapter';b.innerHTML=`<small>${w[0]}</small><b>${w[1]}</b><span>${w[2]}</span>`;b.addEventListener('click',()=>playChapter(i));chapters.appendChild(b)});
+const scenes=[
+ {t:0,d:7,k:'INCOMING TRANSMISSION',h:'Every story has an index.',c:'This one was never designed to be ordinary. Somewhere beyond the familiar world, a record has been waiting to be opened.',p:[0,4,19],look:[0,3,-25],status:'SIGNAL ACQUIRED'},
+ {t:7,d:8,k:'IDENTITY // ANGRYBEAN',h:'The name is <em>AngryBean.</em>',c:'The person behind the record is Soban Lone. A creator, a programmer, a gamer, and an enthusiast of making ideas considerably more complicated than they need to be.',p:[0,3,10],look:[0,4,-20],status:'SUBJECT IDENTIFIED'},
+ {t:15,d:9,k:'LOCATION // UNMAPPED SPACE',h:'Welcome to the <em>Infinite Archive.</em>',c:'A library without an edge. Every corridor leads to a project, a curiosity, or a version of an idea that is still becoming something.',p:[0,3,-8],look:[0,4,-42],status:'ARCHIVE GEOMETRY FOUND'},
+ {t:24,d:9,k:'A NOTE IN THE MARGIN',h:'Oh. You can see me.',c:'“Do continue. The Archive is rather fond of introductions. I, on the other hand, prefer to observe what happens after them.”',p:[0,3,-24],look:[0,3,-47],status:'SECOND PRESENCE DETECTED',paranom:true},
+ {t:33,d:12,k:'THE INDEX // FIVE WINGS',h:'Five wings. <em>One ongoing story.</em>',c:'The Laboratory. The Playground. The Atelier. The Records. And the Unknown. I will show you the doors. What you do with them is your business.',p:[0,4,-43],look:[0,3,-65],status:'INDEX UNSEALED'},
+ {t:45,d:13,k:'TUTORIAL // NAVIGATION',h:'You are now inside.',c:'The Archive will guide the record. I may offer a comment when something catches my attention. Choose a wing to explore, or let the tour continue. Try not to get lost. It would be tedious to retrieve you.',p:[0,4,-61],look:[0,3,-85],status:'WELCOME, EXPLORER',paranom:true}
+];
+const total=58,caption=document.getElementById('cinemaCaption'),kick=document.getElementById('captionKicker'),title=document.getElementById('captionTitle'),copy=document.getElementById('captionCopy'),progress=document.getElementById('cinemaProgress'),time=document.getElementById('cinemaTime'),status=document.getElementById('cinemaStatus'),paranom=document.getElementById('para'),tag=document.getElementById('paranomTag');
+let playing=false,startAt=0,elapsed=0,lastScene=-1,raf=0,chapterMode=false,voiceOn=false;
+function narrate(text,isParanom=false){if(!voiceOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=isParanom?.91:.96;u.pitch=isParanom?.78:.94;u.volume=.88;speechSynthesis.speak(u)}
+function flash(){const f=document.getElementById('cinemaFlash');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}
+function showScene(i){if(i===lastScene)return;lastScene=i;const s=scenes[i];caption.classList.remove('show');setTimeout(()=>{kick.textContent=s.k;title.innerHTML=s.h;copy.textContent=s.c;caption.classList.add('show')},reduced?0:300);status.textContent=s.status;paranom.classList.toggle('visible',!!s.paranom);tag.classList.toggle('visible',!!s.paranom);narrate((s.paranom?'Paranomly. ':'')+s.c,!!s.paranom);if(i===1||i===3||i===4)flash()}
+function vec(a){return THREE?new THREE.Vector3(...a):{lerp(){return this}}}
+function cameraAt(t){if(!camera)return;let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;const a=scenes[idx],b=scenes[Math.min(idx+1,scenes.length-1)];const local=Math.max(0,Math.min(1,(t-a.t)/Math.max(1,a.d)));const ease=local*local*(3-2*local);const p=vec(a.p).lerp(vec(b.p),ease),look=vec(a.look).lerp(vec(b.look),ease);camera.position.copy(p);camera.lookAt(look);camera.rotation.z=Math.sin(t*.12)*.006;}
+function $intro(){playing=false;cancelAnimationFrame(raf);toHub()}
+const cinema=document.getElementById('cinema');
+function frame(){if(!playing)return;elapsed=(performance.now()-startAt)/1000;const t=Math.min(total,elapsed);let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;showScene(idx);cameraAt(t);progress.style.width=(t/total*100)+'%';time.textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:${total}`;if(renderer&&scene){const tm=clock.getElapsedTime();scene.children.forEach(o=>{if(o.isGroup&&o.userData.index!==undefined){o.rotation.z=tm*.14*(o.userData.index%2?1:-1);o.position.y=2.8+Math.sin(tm*.7+o.userData.index)*.22}});if(particles){particles.rotation.y=tm*.008}renderer.render(scene,camera)}if(t>=total){finish();return}raf=requestAnimationFrame(frame)}
+function begin(){document.getElementById('cinemaStart').classList.add('gone');playing=true;startAt=performance.now();elapsed=0;lastScene=-1;frame()}
+function finish(){$intro();return;playing=false;cancelAnimationFrame(raf);document.getElementById('skipFilm').textContent='OPEN INDEX ↗';document.getElementById('cinemaChapters').classList.add('open');status.textContent='INDEX AVAILABLE // SELECT A WING'}
+function skip(){return;if(!playing&&elapsed>=total){document.getElementById('cinemaChapters').classList.toggle('open');return}if(!playing){document.getElementById('cinemaStart').classList.add('gone')}playing=false;cancelAnimationFrame(raf);elapsed=total;showScene(5);cameraAt(total);progress.style.width='100%';finish()}
+function playChapter(i){chapterMode=true;document.getElementById('cinemaChapters').classList.remove('open');const w=wings[i];kick.textContent=w[0];title.textContent=w[1];copy.textContent=w[2]+' '+w[3];caption.classList.add('show');narrate(w[2]+' '+w[3],i===2||i===4);status.textContent='NOW VIEWING // '+w[1].toUpperCase();paranom.classList.toggle('visible',i===2||i===4);tag.classList.toggle('visible',i===2||i===4);if(camera){const z=-17-i*17;const target=vec([i%2?4:-4,3,z]);camera.position.set(target.x+2,target.y+1,target.z+10);camera.lookAt(target)}if(renderer&&scene)renderer.render(scene,camera);const keys=['laboratory','playground','atelier','records','unknown'];if(window.openArchiveWorld)window.openArchiveWorld(keys[i]);}
+document.getElementById('startFilm').addEventListener('click',begin);document.getElementById('skipFilm').addEventListener('click',skip);document.getElementById('voiceToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent='VOICE: '+(voiceOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else if(voiceOn&&lastScene>=0)narrate(scenes[lastScene].c,!!scenes[lastScene].paranom)});document.getElementById('closeChapters').addEventListener('click',()=>{document.getElementById('cinemaChapters').classList.remove('open');if(chapterMode){caption.classList.remove('show');setTimeout(()=>{kick.textContent='THE INFINITE ARCHIVE';title.textContent='The story continues.';copy.textContent='Choose another wing whenever you are ready.';caption.classList.add('show')},250)}});
+if(renderer){function idle(){if(!playing&&document.getElementById('cinemaStart').className.indexOf('gone')<0){const t=performance.now()*.0001;camera.position.x=Math.sin(t)*.45;camera.position.y=3+Math.sin(t*.7)*.15;camera.position.z=18;camera.lookAt(0,3,-30);renderer.render(scene,camera)}requestAnimationFrame(idle)}idle()}
+// ---- Five wing worlds, inside the same renderer as the intro ----
+let mode=null,W=null,shot=0,st=0,prev=0,pokes=0,pokeT,warned=false;
+const $=i=>document.getElementById(i),V=a=>new THREE.Vector3(...a),R=(a,b)=>a+Math.random()*(b-a);
+const mat=(c,e=.35)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,metalness:.4,roughness:.4});
+const add=(s,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);s.add(o);return o};
+const box=(x,y,z)=>new THREE.BoxGeometry(x,y,z),ring=(r,w=.08)=>new THREE.TorusGeometry(r,w,8,80);
+function base(bg,fog){const s=new THREE.Scene();s.background=new THREE.Color(bg);s.fog=new THREE.FogExp2(bg,fog);s.add(new THREE.HemisphereLight(0xcfc4ff,0x100818,1.2));const l=new THREE.PointLight(0xffffff,60,80);l.position.set(0,12,0);s.add(l);s.userData.u=[];return s}
+const worlds={
+laboratory:{title:'The Laboratory',make(){const s=base(0x030b14,.028);s.add(new THREE.GridHelper(120,60,0x3fd0ff,0x0d2a40));
+ for(let z=0;z>-60;z-=6)for(const x of[-7,7]){add(s,box(2,7,2),mat(0x0d2436),x,3.5,z);for(let y=1;y<7;y++)add(s,box(2.05,.08,2.05),mat(0x3fd0ff,1.5),x,y,z)}
+ const core=add(s,new THREE.IcosahedronGeometry(3,1),new THREE.MeshBasicMaterial({color:0x7fe4ff,wireframe:true}),0,5,-45);
+ const bits=Array.from({length:60},()=>add(s,box(.2,.2,.2),mat(0x7fe4ff,2),R(-5,5),R(0,9),R(-55,0)));
+ s.userData.u.push((t,d)=>{core.rotation.y+=d;core.rotation.x+=d*.4;bits.forEach(b=>{b.position.y=(b.position.y+d*2)%9})});return s},
+ shots:[[[0,9,14],[0,3,0],[0,3,-30],'THE ARCHIVE','The Laboratory. Where Soban turns ideas into systems.'],[[-4,2,-8],[3,4,-30],[0,4,-45],'PARANOMLY','Mind the wires. He certainly does not.'],[[10,8,-35],[-8,5,-36],[0,5,-45],'THE ARCHIVE','At the centre: Lontrec, a local assistant still being built.']]},
+playground:{title:'The Playground',make(){const s=base(0x14204a,.018);const c=[0xff5d73,0xffc145,0x4ad6a5,0x5aa9ff];
+ const b=Array.from({length:80},(_,i)=>add(s,box(2,2,2),mat(c[i%4]),R(-20,20),R(-4,10),R(-55,0)));
+ for(let i=0;i<20;i++)add(s,box(4,.6,3),mat(c[i%4],.6),Math.sin(i*.6)*6,i*.5-2,-i*2.6);
+ s.userData.u.push((t,d)=>b.forEach((o,i)=>{o.position.y+=Math.sin(t*2+i)*d;o.rotation.y+=d*.5}));return s},
+ shots:[[[18,14,12],[4,4,4],[0,2,-20],'THE ARCHIVE','The Playground. Games, Roblox and ideas with no supervision.'],[[0,1,6],[0,8,-30],[0,9,-50],'PARANOMLY','Research, he calls it. Naturally.'],[[-16,12,-50],[14,6,-40],[0,4,-25],'THE ARCHIVE','Game concepts wait here until someone builds them.']]},
+atelier:{title:'The Atelier',make(){const s=base(0x160308,.03);
+ const f=Array.from({length:30},(_,i)=>{const a=i*.7,o=add(s,box(3,4,.1),mat(i%3?0x2a0b14:0xd8d0ea,.25),Math.cos(a)*9,i*.5,Math.sin(a)*9-20);o.lookAt(0,i*.5,-20);return o});
+ const eye=new THREE.Group();eye.position.set(0,8,-20);s.add(eye);for(let r=.4;r<4;r+=.6)add(eye,ring(r),mat(0xff1f3d,1.6),0,0,r*.15);
+ s.userData.u.push((t,d)=>{eye.rotation.z-=d*1.5;f.forEach((o,i)=>o.position.y=i*.5+Math.sin(t+i)*.3)});return s},
+ shots:[[[0,1,6],[14,6,-12],[0,6,-20],'THE ARCHIVE','The Atelier. Characters and art, hung where they can watch.'],[[-12,12,-14],[-3,9,-8],[0,8,-20],'PARANOMLY','At last, something worth reading. Me.'],[[0,8,0],[0,8,-13],[0,8,-20],'PARANOMLY','Look into it. Go on.']]},
+records:{title:'The Records',make(){const s=base(0x100c05,.035);
+ const stones=Array.from({length:12},(_,i)=>{const x=i%2?4:-4,z=-i*6;add(s,box(1.4,6,1.4),mat(0x2a2214,.2),x,3,z);return add(s,new THREE.OctahedronGeometry(.6),mat(0xe8c46a,0),x,7,z)});
+ add(s,box(2,.05,90),mat(0xe8c46a,.5),0,0,-35);
+ s.userData.u.push((t,d)=>stones.forEach(o=>{o.rotation.y+=d;o.material.emissiveIntensity=camera.position.z<o.position.z+14?1.8:0}));
+ stones.forEach(o=>o.material=o.material.clone());return s},
+ shots:[[[0,3,12],[0,3,-12],[0,4,-30],'THE ARCHIVE','The Records. What he has built and learned, in order.'],[[0,4,-14],[0,4,-40],[0,4,-66],'PARANOMLY','Shorter than he would like. Longer than I expected.'],[[0,14,-45],[0,10,-70],[0,0,-60],'THE ARCHIVE','The last lamp is still unlit. It is for what comes next.']]},
+unknown:{title:'The Unknown',make(){const s=base(0x000000,.06);
+ const eye=new THREE.Group();eye.position.set(0,4,-25);s.add(eye);add(eye,new THREE.SphereGeometry(3,32,32),mat(0x200308,.3),0,0,0);add(eye,ring(1.4,.15),mat(0xff1f3d,2),0,0,2.8);add(eye,new THREE.SphereGeometry(.6,16,16),mat(0,0),0,0,2.9);
+ const m=Array.from({length:200},()=>add(s,box(.06,.06,.06),mat(0x8877aa,1),R(-15,15),R(0,12),R(-35,8)));
+ s.userData.u.push((t,d)=>{eye.lookAt(camera.position);m.forEach((o,i)=>o.position.x+=Math.sin(t+i)*d*.3)});return s},
+ shots:[[[0,4,14],[0,4,-6],[0,4,-25],'THE ARCHIVE','This room is not indexed.'],[[-14,3,-18],[-6,6,-14],[0,4,-25],'PARANOMLY','You came in willingly. How delicious.'],[[9,2,-20],[0,4,-15],[0,4,-25],'PARANOMLY','It sees you. So do I.']]}};
+const keys=Object.keys(worlds);
+const hub=base(0x07050f,.02),portals=keys.map((k,i)=>{const g=new THREE.Group(),x=(i-2)*5.2;g.position.set(x,3+Math.abs(i-2)*.4,Math.abs(i-2)*1.6);hub.add(g);const c=[0x3fd0ff,0xffc145,0xff1f3d,0xe8c46a,0x8d6fd0][i];add(g,ring(2,.12),mat(c,1.8),0,0,0);add(g,new THREE.OctahedronGeometry(.6),mat(c,1),0,0,0);return g});
+hub.add(new THREE.GridHelper(120,60,0x4b3b68,0x1d1830));
+const tags=keys.map(k=>{const b=document.createElement('button');b.className='tag';b.textContent=worlds[k].title;b.onclick=()=>enter(k);cinema.appendChild(b);return b});
+const back=document.createElement('button');back.className='cinema-btn';back.id='back';back.textContent='← Back to the doors';back.onclick=()=>toHub();cinema.appendChild(back);
+function say(who,text,id){kick.textContent=who;title.textContent=W?W.title:'Choose a door.';copy.textContent=text;caption.classList.add('show');$('para').classList.toggle('talk',who==='PARANOMLY');
+ speechSynthesis?.cancel();if(!voiceOn)return;const a=new Audio('voice/'+id+'.mp3');a.play().catch(()=>narrate(text,who==='PARANOMLY'))}
+function ui(){tags.forEach(b=>b.hidden=mode!=='hub');back.hidden=mode!=='world';$('para').classList.add('visible')}
+function toHub(){mode='hub';W=null;playing=false;flash();say('PARANOMLY','Pick a door. I will know which.','hub');ui()}
+function enter(k){mode='world';W=worlds[k];W.key=k;W.s=W.s||W.make();shot=0;st=0;flash();line();ui()}
+function line(){const s=W.shots[shot];say(s[3],s[4],W.key+'_'+shot)}
+function run(now){const d=Math.min(.05,(now-prev)/1000||0),t=now/1000;prev=now;requestAnimationFrame(run);
+ if(!mode||document.body.classList.contains('stare'))return;
+ let sc=hub;
+ if(mode==='hub'){const far=Math.max(1,1.5/camera.aspect);camera.position.set(Math.sin(t*.2),5,19*far);camera.lookAt(0,3,0);
+  portals.forEach((g,i)=>{g.rotation.y=Math.sin(t+i)*.4;const v=g.position.clone();v.y-=2.6+(i%2)*.9;v.project(camera);tags[i].style.left=(v.x+1)*50+'%';tags[i].style.top=(1-v.y)*50+'%'})}
+ else{sc=W.s;st+=d;if(st>6&&shot<W.shots.length-1){shot++;st=0;flash();line()}
+  const s=W.shots[shot],k=Math.min(1,st/6),e=k*k*(3-2*k);camera.position.copy(V(s[0]).lerp(V(s[1]),e));
+  if(shot===W.shots.length-1&&st>6){camera.position.x+=Math.sin((st-6)*.3)*4}
+  camera.lookAt(...s[2]);sc.userData.u.forEach(f=>f(t,d))}
+ renderer.render(sc,camera)}
+requestAnimationFrame(run);
+$('para').onclick=()=>{clearTimeout(pokeT);pokeT=setTimeout(()=>pokes=0,2500);if(++pokes<3){say('PARANOMLY','Again, and we shall have a conversation.','poke');return}
+ pokes=0;speechSynthesis?.cancel();document.body.classList.add('stare');setTimeout(()=>{document.body.classList.remove('stare');say('PARANOMLY','...There you are.','stared')},4500)};
+$('skipFilm').addEventListener('click',()=>{if(mode)return;if(!warned){warned=true;say('PARANOMLY','I did not say you could leave.','skip');$('skipFilm').textContent='SKIP ANYWAY';return}
+ playing=false;cancelAnimationFrame(raf);$('cinemaStart').classList.add('gone');toHub()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode)say('PARANOMLY','Where did you go?','returned')});
+tags.forEach(b=>b.hidden=true);back.hidden=true;
 </script>
+
 </body>
 </html>
