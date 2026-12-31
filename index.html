@@ -1223,6 +1223,54 @@ try{
  const pos=new Float32Array(1500*3);for(let i=0;i<1500;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*13;pos[i*3+2]=Math.random()*-120+8;}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
  particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbda4e7,size:.045,transparent:true,opacity:.62,depthWrite:false}));scene.add(particles);
+
+ // PARANOMLY — procedural 3D manifestation: hat, porcelain mask, eyes and alternate grin.
+ const paranomly = new THREE.Group();
+ paranomly.position.set(0,2.9,-34);
+ paranomly.scale.setScalar(.001);
+ scene.add(paranomly);
+ const hatMat = new THREE.MeshStandardMaterial({color:0x050408,roughness:.42,metalness:.22});
+ const hatEdge = new THREE.MeshStandardMaterial({color:0x17101f,roughness:.3,metalness:.35});
+ const porcelain = new THREE.MeshStandardMaterial({color:0xe8dce9,roughness:.32,metalness:.04,emissive:0x24152b,emissiveIntensity:.18});
+ const socketMat = new THREE.MeshStandardMaterial({color:0x08050c,roughness:.25});
+ const redGlow = new THREE.MeshStandardMaterial({color:0xe32652,emissive:0xc90035,emissiveIntensity:2.5,roughness:.25});
+ const eyeGlow = new THREE.MeshStandardMaterial({color:0xffd8e8,emissive:0xeaa0c0,emissiveIntensity:1.8});
+ // Long, pointed porcelain mask.
+ const maskShape = new THREE.Shape();
+ maskShape.moveTo(-.62,.62); maskShape.quadraticCurveTo(-.52,.9,0,.91);
+ maskShape.quadraticCurveTo(.52,.9,.62,.62); maskShape.lineTo(.48,-.25);
+ maskShape.quadraticCurveTo(.34,-.82,0,-1.12);
+ maskShape.quadraticCurveTo(-.34,-.82,-.48,-.25); maskShape.closePath();
+ const maskGeo = new THREE.ExtrudeGeometry(maskShape,{depth:.16,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.07,bevelThickness:.06});
+ const mask = new THREE.Mesh(maskGeo,porcelain); mask.position.set(0,.05,.05); paranomly.add(mask);
+ // Hat brim and tall, slightly angular crown.
+ const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.95,2.12,.13,64),hatMat);
+ brim.scale.z=.62; brim.position.y=1.18; paranomly.add(brim);
+ const crownGeo = new THREE.CylinderGeometry(.78,.9,.92,4,1);
+ const crown = new THREE.Mesh(crownGeo,hatMat); crown.scale.set(1.1,1,.78); crown.rotation.y=Math.PI/4;crown.position.set(0,1.68,-.02);paranomly.add(crown);
+ const crownBand = new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,1.05),hatEdge);crownBand.position.set(0,1.42,.02);paranomly.add(crownBand);
+ // Narrow eye sockets and small luminous eyes.
+ const eyeSockets=[];
+ for(const x of [-.29,.29]){
+  const socket=new THREE.Mesh(new THREE.SphereGeometry(.19,20,12),socketMat);
+  socket.scale.set(1.25,.48,.35);socket.position.set(x,.39,.28);paranomly.add(socket);eyeSockets.push(socket);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),eyeGlow);
+  eye.scale.set(1.3,.65,.5);eye.position.set(x,.4,.4);paranomly.add(eye);
+ }
+ // Spiral emblem on the crown, built as a 3D tube curve.
+ const spiralPts=[];for(let i=0;i<=100;i++){const a=i/100*Math.PI*4.8,r=.025+i/100*.19;spiralPts.push(new THREE.Vector3(Math.cos(a)*r,1.7+Math.sin(a)*r,.48))}
+ const spiralCurve=new THREE.CatmullRomCurve3(spiralPts);
+ const spiral=new THREE.Mesh(new THREE.TubeGeometry(spiralCurve,100,.018,6,false),redGlow);paranomly.add(spiral);
+ const emblemRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,6,48),redGlow);emblemRing.position.set(0,1.7,.47);paranomly.add(emblemRing);
+ // Alternate courteous grin: hidden until the narration calls for it.
+ const grinGroup=new THREE.Group();grinGroup.position.set(0,-.27,.3);paranomly.add(grinGroup);
+ const mouth=new THREE.Mesh(new THREE.SphereGeometry(.42,28,18),socketMat);mouth.scale.set(1,.58,.22);grinGroup.add(mouth);
+ for(let row=0;row<2;row++)for(let i=0;i<7;i++){
+  const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.12,.035),new THREE.MeshStandardMaterial({color:0xf2d9d8,roughness:.28}));
+  tooth.position.set(-.25+i*.083,row===0?.02:-.09,.36);grinGroup.add(tooth);
+ }
+ grinGroup.visible=false;
+ const shoulderGlow=new THREE.PointLight(0x8b4cbd,4,9);shoulderGlow.position.set(0,.3,-.8);paranomly.add(shoulderGlow);
  const back=new THREE.PointLight(0x76529f,42,30);back.position.set(0,5,-103);scene.add(back);
 }catch(e){webgl=false;console.warn('3D renderer unavailable; cinematic overlays remain active.',e);canvas.style.background='radial-gradient(ellipse at 50% 45%,#211631,#05040a 70%)';}
 function resize(){if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}}addEventListener('resize',resize);
@@ -1249,12 +1297,23 @@ function flash(){const f=document.getElementById('cinemaFlash');f.classList.remo
 function showScene(i){if(i===lastScene)return;lastScene=i;const s=scenes[i];caption.classList.remove('show');setTimeout(()=>{kick.textContent=s.k;title.innerHTML=s.h;copy.textContent=s.c;caption.classList.add('show')},reduced?0:300);status.textContent=s.status;paranom.classList.toggle('visible',!!s.paranom);tag.classList.toggle('visible',!!s.paranom);narrate((s.paranom?'Paranomly. ':'')+s.c,!!s.paranom);if(i===1||i===3||i===4)flash()}
 function vec(a){return new THREE.Vector3(...a)}
 function cameraAt(t){if(!camera)return;let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;const a=scenes[idx],b=scenes[Math.min(idx+1,scenes.length-1)];const local=Math.max(0,Math.min(1,(t-a.t)/Math.max(1,a.d)));const ease=local*local*(3-2*local);const p=vec(a.p).lerp(vec(b.p),ease),look=vec(a.look).lerp(vec(b.look),ease);camera.position.copy(p);camera.lookAt(look);camera.rotation.z=Math.sin(t*.12)*.006;}
-function frame(){if(!playing)return;elapsed=(performance.now()-startAt)/1000;const t=Math.min(total,elapsed);let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;showScene(idx);cameraAt(t);progress.style.width=(t/total*100)+'%';time.textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:${total}`;if(renderer&&scene){const tm=clock.getElapsedTime();scene.children.forEach(o=>{if(o.isGroup&&o.userData.index!==undefined){o.rotation.z=tm*.14*(o.userData.index%2?1:-1);o.position.y=2.8+Math.sin(tm*.7+o.userData.index)*.22}});if(particles){particles.rotation.y=tm*.008}renderer.render(scene,camera)}if(t>=total){finish();return}raf=requestAnimationFrame(frame)}
+function frame(){if(!playing)return;elapsed=(performance.now()-startAt)/1000;const t=Math.min(total,elapsed);let idx=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i].t)idx=i;showScene(idx);cameraAt(t);progress.style.width=(t/total*100)+'%';time.textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:${total}`;if(renderer&&scene){const tm=clock.getElapsedTime();scene.children.forEach(o=>{if(o.isGroup&&o.userData.index!==undefined){o.rotation.z=tm*.14*(o.userData.index%2?1:-1);o.position.y=2.8+Math.sin(tm*.7+o.userData.index)*.22}});if(particles){particles.rotation.y=tm*.008}
+ if(paranomly){
+  const reveal=Math.max(0,Math.min(1,(t-23.5)/2.8));const smooth=reveal*reveal*(3-2*reveal);
+  paranomly.scale.setScalar(.001+smooth*.92);
+  paranomly.position.y=2.9+Math.sin(tm*.8)*.055;
+  paranomly.rotation.y=Math.sin(tm*.42)*.12;
+  paranomly.rotation.x=Math.sin(tm*.31)*.025;
+  const grinOn=(t>29&&t<33)||(t>48&&t<57);
+  grinGroup.visible=grinOn;
+  eyeSockets.forEach((e,i)=>{e.scale.y=.48+Math.sin(tm*1.1+i)*.035});
+ }
+ renderer.render(scene,camera)}if(t>=total){finish();return}raf=requestAnimationFrame(frame)}
 function begin(){document.getElementById('cinemaStart').classList.add('gone');playing=true;startAt=performance.now();elapsed=0;lastScene=-1;frame()}
-function finish(){playing=false;cancelAnimationFrame(raf);document.getElementById('skipFilm').textContent='OPEN INDEX ↗';document.getElementById('cinemaChapters').classList.add('open');status.textContent='INDEX AVAILABLE // SELECT A WING'}
+function finish(){playing=false;cancelAnimationFrame(raf);if(paranomly)paranomly.scale.setScalar(.92);document.getElementById('skipFilm').textContent='OPEN INDEX ↗';document.getElementById('cinemaChapters').classList.add('open');status.textContent='INDEX AVAILABLE // SELECT A WING'}
 function skip(){if(!playing&&elapsed>=total){document.getElementById('cinemaChapters').classList.toggle('open');return}if(!playing){document.getElementById('cinemaStart').classList.add('gone')}playing=false;cancelAnimationFrame(raf);elapsed=total;showScene(5);cameraAt(total);progress.style.width='100%';finish()}
 function playChapter(i){chapterMode=true;document.getElementById('cinemaChapters').classList.remove('open');const w=wings[i];kick.textContent=w[0];title.textContent=w[1];copy.textContent=w[2]+' '+w[3];caption.classList.add('show');narrate(w[2]+' '+w[3],i===2||i===4);status.textContent='NOW VIEWING // '+w[1].toUpperCase();paranom.classList.toggle('visible',i===2||i===4);tag.classList.toggle('visible',i===2||i===4);if(camera){const z=-17-i*17;const target=vec([i%2?4:-4,3,z]);camera.position.set(target.x+2,target.y+1,target.z+10);camera.lookAt(target)}if(renderer&&scene)renderer.render(scene,camera);}
-document.getElementById('startFilm').addEventListener('click',begin);document.getElementById('skipFilm').addEventListener('click',skip);document.getElementById('voiceToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent='VOICE: '+(voiceOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else if(voiceOn&&lastScene>=0)narrate(scenes[lastScene].c,!!scenes[lastScene].paranom)});document.getElementById('voiceToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent='VOICE: '+(voiceOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else if(voiceOn&&lastScene>=0)narrate(scenes[lastScene].c,!!scenes[lastScene].paranom)});document.getElementById('closeChapters').addEventListener('click',()=>{document.getElementById('cinemaChapters').classList.remove('open');if(chapterMode){caption.classList.remove('show');setTimeout(()=>{kick.textContent='THE INFINITE ARCHIVE';title.textContent='The story continues.';copy.textContent='Choose another wing whenever you are ready.';caption.classList.add('show')},250)}});
+document.getElementById('startFilm').addEventListener('click',begin);document.getElementById('skipFilm').addEventListener('click',skip);document.getElementById('voiceToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent='VOICE: '+(voiceOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else if(voiceOn&&lastScene>=0)narrate(scenes[lastScene].c,!!scenes[lastScene].paranom)});document.getElementById('closeChapters').addEventListener('click',()=>{document.getElementById('cinemaChapters').classList.remove('open');if(chapterMode){caption.classList.remove('show');setTimeout(()=>{kick.textContent='THE INFINITE ARCHIVE';title.textContent='The story continues.';copy.textContent='Choose another wing whenever you are ready.';caption.classList.add('show')},250)}});
 if(renderer){function idle(){if(!playing){const t=performance.now()*.0001;camera.position.x=Math.sin(t)*.45;camera.position.y=3+Math.sin(t*.7)*.15;camera.position.z=18;camera.lookAt(0,3,-30);renderer.render(scene,camera)}requestAnimationFrame(idle)}idle()}
 </script>
 
